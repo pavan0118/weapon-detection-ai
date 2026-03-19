@@ -125,5 +125,4 @@ A deep-learning pipeline detects weapons automatically and highlights suspicious
 - Tracking with DeepSORT / ByteTrack
 - Dashboard for incident logging
 
-## Important note
-This repo is a rebuilt implementation for portfolio use. Since the original code was lost, this version is designed to reflect the original project idea in a clean and demonstrable engineering format.
+
