@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+results/*.jpg
+results/*.png
+results/*.mp4
+models/
+.DS_Store
+Thumbs.db
