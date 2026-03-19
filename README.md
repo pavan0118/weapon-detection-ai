@@ -1,128 +1,162 @@
-# VigilantEye: FirearmSense (Rebuilt Portfolio Version)
+# Weapon Detection AI
 
-A rebuilt portfolio version of my final-year bachelor's project on weapon detection for surveillance use cases.
+A project based on my bachelor final year project, **VigilantEye: FirearmSense**, focused on applying computer vision and deep learning for surveillance-based weapon detection.
 
-## Project summary
-This project focuses on detecting weapons in images, videos, and webcam streams using deep learning. The original academic work explored CNN-based weapon detection and discussed object-detection pipelines, preprocessing, feature extraction, classification, and result evaluation. This rebuilt version turns that academic project into a practical, portfolio-ready implementation.
+---
 
-## Why I rebuilt it
-I lost the original source code, but I still had:
-- the final IEEE-style paper
-- the full project report
-- the architecture, workflow, and result descriptions
+## Overview
 
-So I rebuilt the project as a clean GitHub-ready implementation.
+This project demonstrates a working object detection pipeline using:
+
+* Python
+* Ultralytics YOLO (Deep Learning)
+* OpenCV
+
+The system can process:
+
+* Images
+* Videos
+* Webcam feed
+
+and automatically detect objects and save the output.
+
+---
+
+## Motivation
+
+This project is based on my bachelor final year work on weapon detection for surveillance systems.
+
+Since the original implementation was lost, I rebuilt the project to:
+
+* demonstrate the full pipeline
+* show practical implementation skills
+* create a portfolio-ready AI project
+
+---
 
 ## Features
-- Image inference
-- Video inference
-- Webcam inference
-- Output saving with bounding boxes
-- Confidence threshold control
-- Clean project structure for portfolio use
 
-## Tech stack
-- Python
-- OpenCV
-- Ultralytics YOLO
-- NumPy
+* Load YOLO model weights
+* Run detection on images
+* Run detection on videos
+* Run detection on webcam
+* Automatically save detection results
+* Clean modular project structure
 
-## Recommended model path
-Place your trained model here:
+---
 
-```bash
-models/best.pt
+## Project Structure
+
 ```
-
-This repository is already wired to use that file by default.
-
-## Project structure
-```text
 weapon-detection-ai/
+├── main.py
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── main.py
 ├── train_notes.md
+├── models/
+├── sample_images/
 ├── src/
 │   ├── detector.py
 │   └── utils.py
-├── models/
-├── sample_images/
-└── results/
+├── assets/
 ```
+
+---
 
 ## Installation
-Create and activate a virtual environment, then install dependencies.
 
-### Windows PowerShell
-```powershell
+Create virtual environment:
+
+```
 python -m venv venv
-.\venv\Scripts\Activate.ps1
+```
+
+Activate environment:
+
+```
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```
 pip install -r requirements.txt
 ```
 
-### macOS / Linux
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+---
 
 ## Usage
 
-### 1) Run on an image
-```bash
-python main.py --source sample_images/test.jpg --mode image
+### Run on Image
+
+```
+python main.py --source sample_images/test.jpg
 ```
 
-### 2) Run on a video
-```bash
-python main.py --source sample_video.mp4 --mode video
+---
+
+### Run on Webcam
+
+```
+python main.py --source 0
 ```
 
-### 3) Run on webcam
-```bash
-python main.py --mode webcam
+---
+
+### Run on Video
+
+```
+python main.py --source sample_video.mp4
 ```
 
-### 4) Change confidence threshold
-```bash
-python main.py --source sample_images/test.jpg --mode image --conf 0.35
-```
+---
 
-## Output
-Processed outputs are saved inside:
+## Demo
 
-```text
-results/
-```
+Example outputs are stored in the `assets/` folder.
 
-## How to train your own model
-A practical training guide is included in `train_notes.md`.
+---
 
-## Portfolio description you can use
-**Built a deep-learning-based weapon detection system for surveillance scenarios. Rebuilt the project from academic documentation into a clean practical implementation using Python, OpenCV, and YOLO for image, video, and webcam inference.**
+## Current Status
 
-## Interview explanation
-### Problem
-Manual CCTV monitoring is slow, tiring, and error-prone.
+* Detection pipeline successfully implemented
+* Model inference working correctly
+* Output images saved automatically
+* Ready for custom weapon model integration
 
-### Solution
-A deep-learning pipeline detects weapons automatically and highlights suspicious objects using bounding boxes.
+---
 
-### My contribution
-- Reconstructed the project from academic material
-- Organized the codebase for GitHub
-- Built an inference pipeline for images, videos, and webcam
-- Prepared the project for portfolio and interview presentation
+## Limitations
 
-## Future improvements
-- Multi-weapon detection in one frame
-- Alert system integration
-- Email/SMS notification
-- Live CCTV deployment
-- Tracking with DeepSORT / ByteTrack
-- Dashboard for incident logging
+* Current model is a general YOLO model
+* Not trained specifically for weapons yet
 
+---
 
+## Future Improvements
+
+* Train model on weapon-specific dataset
+* Improve detection accuracy for guns and knives
+* Add bounding box labels for weapon classes
+* Integrate real-time CCTV surveillance system
+
+---
+
+## Tech Stack
+
+* Python
+* Ultralytics YOLO
+* OpenCV
+
+---
+
+## Author
+
+**Pavan Kumar Reddy**
+
+---
+
+## Note
+
+This project is a reconstructed version of my bachelor final year project to demonstrate implementation and practical understanding of computer vision systems.
